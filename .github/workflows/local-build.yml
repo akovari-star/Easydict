@@ -27,6 +27,13 @@ jobs:
           xcodebuild -version
           sw_vers -productVersion
 
+      - name: Use Xcode 26 compatible icon
+        run: |
+          if ! xcodebuild -version | grep -q "Xcode 27"; then
+            rm -rf Easydict/App/Icons/Easydict-27.icon
+            cp -R Easydict/App/Icons/Easydict-26.icon Easydict/App/Icons/Easydict-27.icon
+          fi
+
       - name: Build Easydict
         run: |
           xcodebuild build \
